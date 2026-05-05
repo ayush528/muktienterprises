@@ -1,0 +1,12 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "installCommand": "npm install",
+  "env": {
+    "NEXT_PUBLIC_API_BASE_URL": "@next_public_api_base_url",
+    "NEXT_PUBLIC_SITE_URL": "@next_public_site_url",
+    "NEXT_PUBLIC_WHATSAPP_NUMBER": "@next_public_whatsapp_number",
+    "NEXT_PUBLIC_CONTACT_PHONE": "@next_public_contact_phone"
+  }
+}
