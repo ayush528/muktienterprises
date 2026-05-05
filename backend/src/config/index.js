@@ -5,7 +5,7 @@ export const config = {
   corsOrigin: process.env.CORS_ORIGIN || 'http://localhost:3000',
   nodeEnv: process.env.NODE_ENV || 'development',
   rateLimit: {
-    login: { windowMs: 15 * 60 * 1000, max: 5 },
+    login: { windowMs: 15 * 60 * 1000, max: 20 },
     publicForms: { windowMs: 60 * 1000, max: 10 },
   },
 };
