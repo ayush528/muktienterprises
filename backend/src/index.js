@@ -5,17 +5,31 @@ import morgan from 'morgan';
 import dotenv from 'dotenv';
 dotenv.config();
 
+import { config } from './config/index.js';
+import { errorHandler } from './middleware/errorHandler.js';
+import authRoutes from './routes/auth.routes.js';
+import publicRoutes from './routes/public.routes.js';
+import adminRoutes from './routes/admin.routes.js';
+
 const app = express();
-const PORT = process.env.PORT || 5000;
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*', credentials: true }));
-app.use(express.json());
-app.use(morgan('dev'));
+app.use(cors({
+  origin: config.corsOrigin,
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+app.use(express.json({ limit: '10mb' }));
+app.use(morgan(config.nodeEnv === 'production' ? 'combined' : 'dev'));
 
-app.get('/health', (req, res) => res.json({ status: 'ok', service: 'mukti-backend' }));
+app.get('/health', (req, res) => res.json({ status: 'ok', service: 'mukti-backend', timestamp: new Date().toISOString() }));
 
-// Routes will be imported here in Phase 2
+app.use('/auth', authRoutes);
+app.use('/', publicRoutes);
+app.use('/admin', adminRoutes);
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.use(errorHandler);
+
+app.listen(config.port, () => console.log(`Mukti backend running on port ${config.port}`));
 export default app;
